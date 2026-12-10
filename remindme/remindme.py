@@ -1,7 +1,7 @@
 """RemindMe cog for Red-DiscordBot ported and enhanced by PhasecoreX."""
 
 import asyncio
-import datetime
+import datetime as dt
 import logging
 from abc import ABC
 from typing import Any, ClassVar
@@ -34,7 +34,7 @@ class RemindMe(
     """Never forget anything anymore."""
 
     __author__ = "PhasecoreX"
-    __version__ = "3.1.0"
+    __version__ = "3.1.1"
 
     default_global_settings: ClassVar[dict[str, int]] = {
         "schema_version": 0,
@@ -139,12 +139,12 @@ class RemindMe(
             for reminder in current_reminders:
                 # Get normalized expires datetime
                 try:
-                    expires_normalized = datetime.datetime.fromtimestamp(
-                        reminder["FUTURE"], datetime.UTC
+                    expires_normalized = dt.datetime.fromtimestamp(
+                        reminder["FUTURE"], dt.UTC
                     )
                 except (OverflowError, ValueError):
-                    expires_normalized = datetime.datetime(
-                        datetime.MAXYEAR, 12, 31, 23, 59, 59, 0, tzinfo=datetime.UTC
+                    expires_normalized = dt.datetime(
+                        dt.MAXYEAR, 12, 31, 23, 59, 59, 0, tzinfo=dt.UTC
                     )
                 # Try and convert the future text over to an actual point in time
                 created_converted = expires_normalized - relativedelta(seconds=1)
@@ -223,8 +223,8 @@ class RemindMe(
             clicked_set.add(member.id)
             if await self.insert_reminder(member.id, reminder):
                 expires_delta = relativedelta(
-                    datetime.datetime.fromtimestamp(reminder["expires"], datetime.UTC),
-                    datetime.datetime.fromtimestamp(reminder["created"], datetime.UTC),
+                    dt.datetime.fromtimestamp(reminder["expires"], dt.UTC),
+                    dt.datetime.fromtimestamp(reminder["created"], dt.UTC),
                 )
                 repeat_delta = None
                 if reminder.get("repeat"):
@@ -279,7 +279,7 @@ class RemindMe(
         await self.bot.wait_until_ready()
         self.search_for_next_reminder = True
         while True:
-            current_time_seconds = int(datetime.datetime.now(datetime.UTC).timestamp())
+            current_time_seconds = int(dt.datetime.now(dt.UTC).timestamp())
             # Check if we need to send the current reminder
             if (
                 not self.next_reminder_to_send
@@ -352,11 +352,11 @@ class RemindMe(
                         self.next_reminder_to_send["user_reminder_id"],
                         self.humanize_relativedelta(
                             relativedelta(
-                                datetime.datetime.fromtimestamp(
+                                dt.datetime.fromtimestamp(
                                     self.next_reminder_to_send["expires"],
-                                    datetime.UTC,
+                                    dt.UTC,
                                 ),
-                                datetime.datetime.now(datetime.UTC),
+                                dt.datetime.now(dt.UTC),
                             )
                         ),
                     )
@@ -413,15 +413,15 @@ class RemindMe(
         # Handle repeats and deletes
         if not delete and full_reminder["repeat"]:
             # Make sure repeat interval is at least a day
-            now = datetime.datetime.now(datetime.UTC)
+            now = dt.datetime.now(dt.UTC)
             if now + relativedelta(**full_reminder["repeat"]) < now + relativedelta(
                 days=1
             ):
                 full_reminder["repeat"] = {"days": 1}
                 await config_reminder.repeat.set(full_reminder["repeat"])
             # Calculate next reminder
-            next_reminder_time = datetime.datetime.fromtimestamp(
-                full_reminder["expires"], datetime.UTC
+            next_reminder_time = dt.datetime.fromtimestamp(
+                full_reminder["expires"], dt.UTC
             )
             repeat_time = relativedelta(**full_reminder["repeat"])
             try:
@@ -443,7 +443,7 @@ class RemindMe(
     ) -> discord.Embed:
         """Generate the reminder embed."""
         # Determine any delay
-        current_time = datetime.datetime.now(datetime.UTC)
+        current_time = dt.datetime.now(dt.UTC)
         current_time_seconds = int(current_time.timestamp())
         delay = current_time_seconds - full_reminder["expires"]
         if delay < self.SEND_DELAY_SECONDS:
@@ -472,20 +472,14 @@ class RemindMe(
                 self.humanize_relativedelta(
                     relativedelta(
                         current_time,
-                        datetime.datetime.fromtimestamp(
-                            full_reminder["created"], datetime.UTC
-                        ),
+                        dt.datetime.fromtimestamp(full_reminder["created"], dt.UTC),
                     )
                 )
                 if delay
                 else self.humanize_relativedelta(
                     relativedelta(
-                        datetime.datetime.fromtimestamp(
-                            full_reminder["expires"], datetime.UTC
-                        ),
-                        datetime.datetime.fromtimestamp(
-                            full_reminder["created"], datetime.UTC
-                        ),
+                        dt.datetime.fromtimestamp(full_reminder["expires"], dt.UTC),
+                        dt.datetime.fromtimestamp(full_reminder["created"], dt.UTC),
                     )
                 )
             )

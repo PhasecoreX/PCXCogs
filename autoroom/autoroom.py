@@ -39,7 +39,7 @@ class AutoRoom(
     """
 
     __author__ = "PhasecoreX"
-    __version__ = "4.0.7"
+    __version__ = "4.0.8"
 
     default_global_settings: ClassVar[dict[str, int]] = {"schema_version": 0}
     default_guild_settings: ClassVar[dict[str, bool | list[int]]] = {
@@ -634,9 +634,7 @@ class AutoRoom(
         template = template or channel_name_template["username"]
 
         data = self.get_template_data(member)
-        data["random_seed"] = (
-            f"{member.id}{random.random()}"  # noqa: S311 # Doesn't need to be secure
-        )
+        data["random_seed"] = f"{member.id}{random.random()}"  # noqa: S311 # Doesn't need to be secure
         new_channel_name = None
         attempt = 1
         with suppress(Exception):

@@ -1,6 +1,6 @@
 """The autoroom command."""
 
-import datetime
+import datetime as dt
 from abc import ABC
 from typing import Any
 
@@ -81,8 +81,7 @@ class AutoRoomCommands(MixinMeta, ABC):
         room_settings.add(
             "Channel Age",
             humanize_timedelta(
-                timedelta=datetime.datetime.now(datetime.UTC)
-                - autoroom_channel.created_at
+                timedelta=dt.datetime.now(dt.UTC) - autoroom_channel.created_at
             ),
         )
 

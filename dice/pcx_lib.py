@@ -33,7 +33,9 @@ async def delete(message: discord.Message, *, delay: float | None = None) -> boo
 
 
 async def reply(
-    ctx: commands.Context, content: str | None = None, **kwargs: Any  # noqa: ANN401
+    ctx: commands.Context,
+    content: str | None = None,
+    **kwargs: Any,  # noqa: ANN401
 ) -> None:
     """Safely reply to a command message.
 
@@ -61,7 +63,9 @@ async def reply(
 
 
 async def type_message(
-    destination: discord.abc.Messageable, content: str, **kwargs: Any  # noqa: ANN401
+    destination: discord.abc.Messageable,
+    content: str,
+    **kwargs: Any,  # noqa: ANN401
 ) -> discord.Message | None:
     """Simulate typing and sending a message to a destination.
 

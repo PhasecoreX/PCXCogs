@@ -1,7 +1,7 @@
 """UpdateNotify cog for Red-DiscordBot by PhasecoreX."""
 
 import asyncio
-import datetime
+import datetime as dt
 import logging
 import os
 from contextlib import suppress
@@ -28,7 +28,7 @@ class UpdateNotify(commands.Cog):
     """
 
     __author__ = "PhasecoreX"
-    __version__ = "3.1.1"
+    __version__ = "3.1.2"
 
     default_global_settings: ClassVar[dict[str, int | bool]] = {
         "schema_version": 0,
@@ -53,7 +53,7 @@ class UpdateNotify(commands.Cog):
         self.notified_docker_build = self.docker_build
         self.notified_version = redbot_version
 
-        self.next_check = datetime.datetime.now(datetime.UTC)
+        self.next_check = dt.datetime.now(dt.UTC)
         self.bg_loop_task = None
         self.background_tasks = set()
 
@@ -139,9 +139,7 @@ class UpdateNotify(commands.Cog):
             frequency = MIN_CHECK_SECONDS
         while True:
             await self.check_for_updates()
-            self.next_check = datetime.datetime.now(datetime.UTC) + datetime.timedelta(
-                0, frequency
-            )
+            self.next_check = dt.datetime.now(dt.UTC) + dt.timedelta(0, frequency)
             await asyncio.sleep(frequency)
 
     async def check_for_updates(self) -> None:
@@ -170,9 +168,7 @@ class UpdateNotify(commands.Cog):
         )
         global_section.add(
             "Next check in",
-            humanize_timedelta(
-                timedelta=self.next_check - datetime.datetime.now(datetime.UTC)
-            ),
+            humanize_timedelta(timedelta=self.next_check - dt.datetime.now(dt.UTC)),
         )
         global_section.add(
             "Check Red-DiscordBot update",
@@ -198,8 +194,8 @@ class UpdateNotify(commands.Cog):
         self,
         ctx: commands.Context,
         frequency: commands.TimedeltaConverter(
-            minimum=datetime.timedelta(minutes=5),
-            maximum=datetime.timedelta(days=30),
+            minimum=dt.timedelta(minutes=5),
+            maximum=dt.timedelta(days=30),
             default_unit="minutes",
         ),
     ) -> None:

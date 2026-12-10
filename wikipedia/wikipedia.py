@@ -19,7 +19,7 @@ class Wikipedia(commands.Cog):
     """Look up stuff on Wikipedia."""
 
     __author__ = "PhasecoreX"
-    __version__ = "3.1.0"
+    __version__ = "3.1.1"
 
     DISAMBIGUATION_CAT = "Category:All disambiguation pages"
     WHITESPACE = re.compile(r"[\n\s]{4,}")
@@ -129,11 +129,14 @@ class Wikipedia(commands.Cog):
     ) -> tuple[list[discord.Embed], str | None]:
         """Query Wikipedia."""
         payload = self.generate_payload(query)
-        async with aiohttp.ClientSession() as session, session.get(
-            "https://en.wikipedia.org/w/api.php",
-            params=payload,
-            headers={"user-agent": "Red-DiscordBot/" + redbot_version},
-        ) as res:
+        async with (
+            aiohttp.ClientSession() as session,
+            session.get(
+                "https://en.wikipedia.org/w/api.php",
+                params=payload,
+                headers={"user-agent": "Red-DiscordBot/" + redbot_version},
+            ) as res,
+        ):
             result = await res.json()
 
         embeds = []

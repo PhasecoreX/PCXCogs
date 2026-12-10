@@ -1,7 +1,7 @@
 """Commands for the average user."""
 
 import asyncio
-import datetime
+import datetime as dt
 from abc import ABC
 from contextlib import suppress
 from typing import Any
@@ -420,7 +420,7 @@ class ReminderCommands(MixinMeta, ABC):
             )
             return None
 
-        created_datetime = datetime.datetime.now(datetime.UTC)
+        created_datetime = dt.datetime.now(dt.UTC)
         created_timestamp_int = int(created_datetime.timestamp())
 
         repeat_dict = parse_result.get("every", None)

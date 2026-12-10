@@ -1,6 +1,6 @@
 """ReactChannel cog for Red-DiscordBot by PhasecoreX."""
 
-import datetime
+import datetime as dt
 from contextlib import suppress
 from typing import ClassVar
 
@@ -28,7 +28,7 @@ class ReactChannel(commands.Cog):
     """
 
     __author__ = "PhasecoreX"
-    __version__ = "3.4.1"
+    __version__ = "3.4.2"
 
     default_global_settings: ClassVar[dict[str, int]] = {"schema_version": 0}
     default_guild_settings: ClassVar[dict[str, dict[str, str | int | None]]] = {
@@ -1158,7 +1158,7 @@ class ReactChannel(commands.Cog):
             total_karma += delta
             await member_config.karma.set(total_karma)
             if await member_config.created_at() == 0:
-                time = int(datetime.datetime.now(datetime.UTC).timestamp())
+                time = int(dt.datetime.now(dt.UTC).timestamp())
                 await member_config.created_at.set(time)
 
     @staticmethod

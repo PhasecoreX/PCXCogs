@@ -1,7 +1,7 @@
 """Heartbeat cog for Red-DiscordBot by PhasecoreX."""
 
 import asyncio
-import datetime
+import datetime as dt
 import logging
 import math
 from contextlib import suppress
@@ -35,7 +35,7 @@ class Heartbeat(commands.Cog):
     """
 
     __author__ = "PhasecoreX"
-    __version__ = "2.0.2"
+    __version__ = "2.0.3"
 
     default_global_settings: ClassVar[dict[str, int]] = {
         "schema_version": 0,
@@ -60,7 +60,7 @@ class Heartbeat(commands.Cog):
         self.config.register_custom("ENDPOINT", **self.default_endpoint_settings)
         self.session = aiohttp.ClientSession()
         self.current_errors: dict[str, str] = {}
-        self.next_heartbeat = datetime.datetime.now(datetime.UTC)
+        self.next_heartbeat = dt.datetime.now(dt.UTC)
         self.bg_loop_task = None
         self.background_tasks = set()
 
@@ -164,9 +164,7 @@ class Heartbeat(commands.Cog):
                 if error:
                     errors[endpoint_id] = error
             self.current_errors = errors
-            self.next_heartbeat = datetime.datetime.now(
-                datetime.UTC
-            ) + datetime.timedelta(0, frequency)
+            self.next_heartbeat = dt.datetime.now(dt.UTC) + dt.timedelta(0, frequency)
             await asyncio.sleep(frequency)
 
     async def send_heartbeat(self, config: dict) -> str | None:
@@ -234,7 +232,7 @@ class Heartbeat(commands.Cog):
             global_section.add(
                 "Next heartbeat in",
                 humanize_timedelta(
-                    timedelta=self.next_heartbeat - datetime.datetime.now(datetime.UTC)
+                    timedelta=self.next_heartbeat - dt.datetime.now(dt.UTC)
                 )
                 or "<1 second",
             )
