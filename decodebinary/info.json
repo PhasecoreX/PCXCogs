@@ -20,5 +20,9 @@
         11,
         0
     ],
-    "end_user_data_statement": "This cog does not persistently store data or metadata about users."
+    "end_user_data_statement": "This cog does not persistently store data or metadata about users.",
+    "required_privileged_intents": {
+        "message_content": "This is an old cog, it reads every message to look for decodable binary."
+    },
+    "optional_privileged_intents": {}
 }

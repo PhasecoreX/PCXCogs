@@ -23,5 +23,7 @@
         11,
         0
     ],
-    "end_user_data_statement": "This cog does not persistently store data or metadata about users."
+    "end_user_data_statement": "This cog does not persistently store data or metadata about users.",
+    "required_privileged_intents": {},
+    "optional_privileged_intents": {}
 }

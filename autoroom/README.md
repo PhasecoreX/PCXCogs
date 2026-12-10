@@ -6,13 +6,13 @@ This cog facilitates automatic voice channel creation. When a member joins an Au
 
 Once you join an AutoRoom Source, you will be moved into a brand new AutoRoom (voice channel). This is your AutoRoom, you can do whatever you want with it. Use the `[p]autoroom` command to check out all the different things you can do. Some examples include:
 
--   Check its current settings with `[p]autoroom settings`
--   Make it a public AutoRoom with `[p]autoroom public` (everyone can see and join your AutoRoom)
--   Make it a locked AutoRoom with `[p]autoroom locked` (everyone can see, but nobody can join your AutoRoom)
--   Make it a private AutoRoom with `[p]autoroom private` (nobody can see and join your AutoRoom)
--   Kick/ban users (or entire roles) from your AutoRoom with `[p]autoroom deny` (useful for public AutoRooms)
--   Allow users (or roles) into your AutoRoom with `[p]autoroom allow` (useful for locked and private AutoRooms)
--   You can manage the messages in your AutoRooms associated text channel
+- Check its current settings with `[p]autoroom settings`
+- Make it a public AutoRoom with `[p]autoroom public` (everyone can see and join your AutoRoom)
+- Make it a locked AutoRoom with `[p]autoroom locked` (everyone can see, but nobody can join your AutoRoom)
+- Make it a private AutoRoom with `[p]autoroom private` (nobody can see and join your AutoRoom)
+- Kick/ban users (or entire roles) from your AutoRoom with `[p]autoroom deny` (useful for public AutoRooms)
+- Allow users (or roles) into your AutoRoom with `[p]autoroom allow` (useful for locked and private AutoRooms)
+- You can manage the messages in your AutoRooms associated text channel
 
 When everyone leaves your AutoRoom, it will automatically be deleted.
 
@@ -38,16 +38,18 @@ You can of course do both of these, where the `@everyone` role is denied view ch
 
 #### Templates
 
-The default AutoRoom name format is based on the AutoRoom Owners username. Using `[p]autoroomset modify name`, you can choose a default format, or you can set a custom format. For custom formats, you have a couple of variables you can use in your template:
+The default AutoRoom name format is based on the AutoRoom Owners username. Using `[p]autoroomset modify name`, you can choose a default format, or you can set a custom format. The template is formatted by using Jinja2, using a subset of the features it provides. For custom formats, you have a couple of variables you can use in your template:
 
--   `{{username}}` - The AutoRoom Owners username
--   `{{game}}` - The AutoRoom Owners game they were playing when the AutoRoom was created, or blank if they were not plating a game.
--   `{{dupenum}}` - A number, starting at 1, that will increment when the generated AutoRoom name would be a duplicate of an already existing AutoRoom.
+- `{{username}}` - The AutoRoom Owners display name
+- `{{mention}}` - The AutoRoom Owners mention
+- `{{datetime}}` - The current date and time in UTC
+- `{{game}}` - The AutoRoom Owners game they were playing when the AutoRoom was created, or blank if they were not plating a game. Will be empty if the bot doesn't have the Presence privileged intent.
+- `{{dupenum}}` - A number, starting at 1, that will increment when the generated AutoRoom name would be a duplicate of an already existing AutoRoom.
 
 You are also able to use `if`/`elif`/`else`/`endif` statements in order to conditionally show or hide parts of your template. Here are the templates for the two default formats included:
 
--   `username` - `{{username}}'s Room{% if dupenum > 1 %} ({{dupenum}}){% endif %}`
--   `game` - `{{game}}{% if not game %}{{username}}'s Room{% endif %}{% if dupenum > 1 %} ({{dupenum}}){% endif %}`
+- `username` - `{{username}}'s Room{% if dupenum > 1 %} ({{dupenum}}){% endif %}`
+- `game` - `{{game}}{% if not game %}{{username}}'s Room{% endif %}{% if dupenum > 1 %} ({{dupenum}}){% endif %}`
 
 The username format is pretty self-explanatory: put the username, along with "'s Room" after it. For the game format, we put the game name, and then if there isn't a game, show `{{username}}'s Room` instead. Remember, if no game is being played, `{{game}}` won't return anything.
 
@@ -55,9 +57,5 @@ The last bit of both of these is `{% if dupenum > 1 %} ({{dupenum}}){% endif %}`
 
 Finally, you can use filters in order to format your variables. They are specified by adding a pipe, and then the name of the filter. The following are the currently implemented filters:
 
--   `{{username | lower}}` - Will lowercase the variable, the username in this example
--   `{{game | upper}}` - Will uppercase the variable, the game name in this example
-
-This template format can also be used for the message hint sent to new AutoRooms built in text channels. For that, you can also use this variable:
-
--   `{{mention}}` - The AutoRoom Owners mention
+- `{{username | lower}}` - Will lowercase the variable, the username in this example
+- `{{game | upper}}` - Will uppercase the variable, the game name in this example

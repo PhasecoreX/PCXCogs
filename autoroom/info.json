@@ -25,5 +25,10 @@
         11,
         0
     ],
-    "end_user_data_statement": "This cog does not persistently store data or metadata about users."
+    "end_user_data_statement": "This cog does not persistently store data or metadata about users.",
+    "required_privileged_intents": {},
+    "optional_privileged_intents": {
+        "members": "Users can bypass AutoRoom bans by leaving and rejoining the server. Having the Members intent will prevent this bypass.",
+        "presences": "Needed if you want to use the users currently playing game for naming new AutoRooms."
+    }
 }
