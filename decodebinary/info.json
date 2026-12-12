@@ -22,7 +22,7 @@
     ],
     "end_user_data_statement": "This cog does not persistently store data or metadata about users.",
     "required_privileged_intents": {
-        "message_content": "This is an old cog, it reads every message to look for decodable binary."
+        "message_content": "This cog reads every message to look for decodable binary. Useless otherwise."
     },
     "optional_privileged_intents": {}
 }

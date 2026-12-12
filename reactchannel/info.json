@@ -27,6 +27,6 @@
     "end_user_data_statement": "This cog stores Discord IDs along with a karma value based on total upvotes and downvotes on the users messages. Users may reset/remove their own karma total by making a data removal request.",
     "required_privileged_intents": {},
     "optional_privileged_intents": {
-        "message_content": "Without this, every message will be treated as text, meaning you can't filter out images or commands from being reacted to."
+        "message_content": "Allows for selectively reacting to messages based on content (images, commands, or text)."
     }
 }
