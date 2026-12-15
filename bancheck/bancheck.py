@@ -8,6 +8,8 @@ from redbot.core import Config, checks, commands
 from redbot.core.bot import Red
 from redbot.core.utils.chat_formatting import error, info, success, warning
 
+from bancheck.services.besafe import BeSafe
+
 from .pcx_lib import delete
 
 
@@ -23,7 +25,7 @@ class BanCheck(commands.Cog):
     """
 
     __author__ = "PhasecoreX"
-    __version__ = "2.7.0"
+    __version__ = "2.8.0"
 
     default_global_settings: ClassVar[dict[str, int]] = {
         "schema_version": 0,
@@ -36,7 +38,7 @@ class BanCheck(commands.Cog):
         "total_bans": 0,
         "services": {},
     }
-    supported_global_services: ClassVar[dict] = {}
+    supported_global_services: ClassVar[dict] = {"besafe": BeSafe}
     supported_guild_services: ClassVar[dict] = {}
     all_supported_services: ClassVar[dict] = {
         **supported_global_services,
@@ -381,7 +383,6 @@ class BanCheck(commands.Cog):
         disabled_services = ""
         disabled_services_api = ""
         disabled_services_global_api = ""
-        available_services = False
         for service_name, service_class in self.all_supported_services.items():
             api_key = await self.get_api_key(service_name, config_services)
             enabled = config_services.get(service_name, {}).get("enabled", False)
@@ -404,7 +405,6 @@ class BanCheck(commands.Cog):
                     disabled_services_global_api += service_name_formatted
                 else:
                     disabled_services_api += service_name_formatted
-            available_services = True
         if enabled_services:
             embed.add_field(
                 name=success("Enabled Services"), value=enabled_services, inline=False
@@ -439,7 +439,7 @@ class BanCheck(commands.Cog):
                 value=disabled_services_global_api,
                 inline=False,
             )
-        if not available_services:
+        if not self.all_supported_services:
             embed.add_field(
                 name=error("No Services Are Available"),
                 value="All ban lookup services are currently unavailable or have shut down, making this cog useless. If you know of a new ban checking service, please let PhasecoreX know about it.",
@@ -861,7 +861,7 @@ class BanCheck(commands.Cog):
             if api_key:
                 return api_key
         # API not required, otherwise fail
-        service_class = self.all_supported_services.get(service_name, None)
+        service_class = self.all_supported_services.get(service_name, False)
         return service_class and not service_class().SERVICE_API_KEY_REQUIRED
 
     def get_nice_service_name(self, service: str) -> str:
